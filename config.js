@@ -8,7 +8,7 @@ window.SITE = {
   tagline: 'לחם ומטבוחה מעין זיוון',
 
   // כתובת ה־Web App של Google Apps Script. ריק = מצב הדגמה (הזמנות נשמרות רק בדפדפן הזה).
-  apiUrl: '',
+  apiUrl: 'https://script.google.com/macros/s/AKfycbz7ZfgizuQ66xI-q3qq9vW703xpjmZ964orgFpK_ti5cm3NZRHFsYx4_yE1prhhQpkxfA/exec',
 
   // מספר וואטסאפ בפורמט בינלאומי בלי + ובלי מקפים, לדוגמה '972501234567'. ריק = בלי כפתור וואטסאפ.
   whatsapp: '',

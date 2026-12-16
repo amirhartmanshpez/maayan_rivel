@@ -14,10 +14,19 @@
   const fmtCutoff = c => c.toLocaleDateString('he-IL', { weekday: 'long' }) +
     ` ב־${pad(c.getHours())}:${pad(c.getMinutes())}`;
 
+  function israelNow() {
+    try {
+      const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
+        .formatToParts(new Date()).map(x => [x.type, x.value]));
+      return new Date(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+    } catch { return new Date(); }
+  }
+
   // תאריכי האפייה הקרובים שעוד אפשר להזמין אליהם
   function upcomingDates(cfg) {
     cfg = cfg || S;
-    const out = [], now = new Date();
+    // תמיד לפי שעון ישראל, גם אם הדפדפן מכוון לאזור זמן אחר
+    const out = [], now = israelNow();
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     for (let i = 0; i < 60 && out.length < (cfg.datesAhead || 2); i++) {
       const day = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i);
