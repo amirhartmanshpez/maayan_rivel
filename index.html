@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בית ריבל</title>
+<meta name="claude:search" content="אתר הזמנות של מאפייה ביתית משפחתית: חלות, לחמי מחמצת ומטבוחה. בוחרים מוצרים וכמויות, בוחרים תאריך אפייה ושולחים הזמנה לאיסוף או למשלוח. עיצוב חם בגווני זית, קמח ועגבנייה, עם תמונות אמיתיות מהמטבח.">
+<meta name="description" content="לחמי מחמצת, חלות ומטבוחה ביתית מעין זיוון. מזמינים באתר, אנחנו אופים, ואתם אוספים חם.">
+<meta property="og:title" content="בית ריבל · לחם ומטבוחה מעין זיוון">
+<meta property="og:description" content="לחמי מחמצת, חלות ומטבוחה ביתית. מזמינים באתר ואוספים חם.">
+<meta property="og:image" content="images/challah.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Assistant:wght@400;600;700&family=Secular+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="notice" id="notice" hidden></div>
+
+<header class="top">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V9M16 13c-3-1-5-4-5-7 3 1 5 4 5 7zm0 0c3-1 5-4 5-7-3 1-5 4-5 7zm0 6c-3-1-5-4-5-7 3 1 5 4 5 7zm0 0c3-1 5-4 5-7-3 1-5 4-5 7zm0 6c-3-1-5-4-5-7 3 1 5 4 5 7zm0 0c3-1 5-4 5-7-3 1-5 4-5 7z"/></svg>
+    <span>בית ריבל</span>
+  </a>
+  <nav class="scroll">
+    <a href="#products">המוצרים</a>
+    <a href="#story">הסיפור שלנו</a>
+    <a href="#how">איך זה עובד</a>
+    <a href="#order" class="btn sm">להזמנה</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero band">
+    <div class="hero-text">
+      <p class="hand">מהתנור שלנו בעין זיוון</p>
+      <h1>לחם, חלות ומטבוחה, נאפים בבית כל שבוע</h1>
+      <p class="lead">אנחנו מעיין ואסף. אנחנו לשים, קולעים ואופים במטבח שלנו בעין זיוון, ובשישי בבוקר הבית מתמלא בריח של לחם. מזמינים כאן, ואנחנו אופים בשבילכם.</p>
+      <div class="cta">
+        <a href="#products" class="btn">לבחירת מוצרים</a>
+        <a href="#how" class="btn ghost">איך זה עובד</a>
+      </div>
+      <p class="next" id="nextBake"></p>
+    </div>
+    <figure class="hero-pic">
+      <img src="images/hero.jpg" alt="חלות קלועות לפני ואחרי האפייה" width="1050" height="1400" fetchpriority="high">
+      <figure class="polaroid">
+        <img src="images/family-roof.jpg" alt="מעיין, אסף והילדים" width="1400" height="1050" loading="lazy">
+        <figcaption>מעיין, אסף והילדים</figcaption>
+      </figure>
+    </figure>
+  </section>
+
+  <section class="band products" id="products">
+    <div class="wrap">
+      <div class="head">
+        <h2>מה אופים השבוע</h2>
+        <p>בוחרים כמה מכל דבר, והסל מתעדכן בתחתית העמוד.</p>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="tmp-note" id="tmpNote" hidden>* מחיר זמני, יעודכן בקרוב</p>
+    </div>
+  </section>
+
+  <section class="band strip" aria-label="מהבצק ועד השולחן">
+    <div class="wrap">
+      <h2>מהבצק ועד השולחן</h2>
+      <div class="reel scroll" id="reel">
+        <figure><img src="images/hands.jpg" alt="ידיים מגלגלות בצק" loading="lazy" width="1200" height="900"><figcaption>מגלגלים ביד</figcaption></figure>
+        <figure><img src="images/kneading.jpg" alt="קליעת חלות במטבח" loading="lazy" width="1059" height="1200"><figcaption>קולעים חלות</figcaption></figure>
+        <figure><img src="images/oven.jpg" alt="חלות נכנסות לתנור" loading="lazy" width="1200" height="900"><figcaption>נכנסות לתנור</figcaption></figure>
+        <figure><img src="images/tins.jpg" alt="לחמי כוסמין בתבניות" loading="lazy" width="1200" height="900"><figcaption>כוסמין בתבניות</figcaption></figure>
+      </div>
+      <div class="reel-nav">
+        <button type="button" class="round" id="prev" aria-label="הקודם">›</button>
+        <button type="button" class="round" id="next" aria-label="הבא">‹</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band story" id="story">
+    <div class="wrap two">
+      <img src="images/family.jpg" alt="המשפחה על ספסל בפארק" loading="lazy" width="1600" height="1066">
+      <div>
+        <p class="hand">הסיפור שלנו</p>
+        <h2>מטבח משפחתי, תנור אחד והרבה ידיים קטנות</h2>
+        <p>אנחנו משפחה של חמישה מעין זיוון. אצלנו לחם טוב הוא חלק מהבית: בצק שתופח לאט, חלות שנקלעות ביד, וסיר מטבוחה שמתבשל על אש קטנה עד שכל הבית מריח משום ופלפלים.</p>
+        <p>התחלנו לאפות בשביל עצמנו, ואחר כך גם בשביל השכנים. היום אנחנו אופים כל שבוע ומזמינים אתכם להצטרף לשולחן.</p>
+        <p class="sign hand">באהבה, מעיין ואסף</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band how" id="how">
+    <div class="wrap">
+      <h2>איך זה עובד</h2>
+      <ol class="steps">
+        <li><h3>מזמינים באתר</h3><p id="howCutoff">בוחרים מוצרים ותאריך אפייה, ושולחים הזמנה.</p></li>
+        <li><h3>אנחנו אופים</h3><p>הכול נאפה טרי, בבוקר יום האפייה, במטבח שלנו.</p></li>
+        <li><h3>אוספים חם</h3><p id="howPickup"></p></li>
+      </ol>
+      <p class="pay" id="howPay"></p>
+    </div>
+  </section>
+
+  <section class="band order" id="order">
+    <div class="wrap two">
+      <div class="cart-box">
+        <h2>ההזמנה שלכם</h2>
+        <div id="cartList"></div>
+        <div class="total"><span>סה״כ</span><strong id="cartTotal">0 ₪</strong></div>
+      </div>
+
+      <form id="form" novalidate>
+        <div id="formFields">
+          <label for="bakeDate">תאריך אפייה</label>
+          <select id="bakeDate" name="bakeDate" required></select>
+
+          <label for="name">שם מלא</label>
+          <input id="name" name="name" autocomplete="name" required>
+
+          <label for="phone">טלפון</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required placeholder="050-0000000">
+
+          <fieldset>
+            <legend>איך תרצו לקבל?</legend>
+            <label class="opt"><input type="radio" id="fPickup" name="fulfil" value="איסוף" checked> <span>איסוף <small id="pickupTxt"></small></span></label>
+            <label class="opt"><input type="radio" id="fDelivery" name="fulfil" value="משלוח"> <span>משלוח <small id="deliveryTxt"></small></span></label>
+          </fieldset>
+
+          <div id="addrWrap" hidden>
+            <label for="address">כתובת למשלוח</label>
+            <input id="address" name="address" autocomplete="street-address">
+          </div>
+
+          <label for="notes">הערות <small>(לא חובה)</small></label>
+          <textarea id="notes" name="notes" rows="3" placeholder="למשל: חלה אחת בלי שומשום"></textarea>
+
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn wide" id="send" type="submit">שליחת ההזמנה</button>
+          <p class="small" id="payTxt"></p>
+        </div>
+
+        <div id="done" hidden>
+          <p class="hand big">תודה!</p>
+          <h3 id="doneTitle">ההזמנה התקבלה</h3>
+          <p id="doneText"></p>
+          <div id="doneSummary"></div>
+          <a class="btn" id="doneWa" target="_blank" rel="noopener" hidden>לשלוח לנו אישור בוואטסאפ</a>
+          <button type="button" class="btn ghost" id="again">הזמנה נוספת</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div>
+      <strong class="brand-l">בית ריבל</strong>
+      <p id="footArea"></p>
+    </div>
+    <div id="footContact"></div>
+    <a class="admin-link" href="admin.html">כניסה לניהול</a>
+  </div>
+</footer>
+
+<a href="#order" class="cartbar" id="cartbar" hidden>
+  <span id="cartbarCount"></span>
+  <strong id="cartbarTotal"></strong>
+  <span class="go">להמשך הזמנה</span>
+</a>
+
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
