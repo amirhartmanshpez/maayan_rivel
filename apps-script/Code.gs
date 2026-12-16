@@ -59,7 +59,9 @@ function setup() {
 // ---------- עזרים ----------
 const out = obj => ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 const yes = v => v === true || /^(כן|yes|true|1)$/i.test(String(v).trim());
-const dstr = v => v instanceof Date ? Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd') : String(v || '');
+const TZ = 'Asia/Jerusalem';
+const dstr = v => v instanceof Date ? Utilities.formatDate(v, TZ, 'yyyy-MM-dd') : String(v || '').trim();
+const pad2 = n => String(n).padStart(2, '0');
 
 function settings() {
   const rows = SpreadsheetApp.getActive().getSheetByName(SH_SETTINGS).getDataRange().getValues().slice(1);
@@ -142,7 +144,7 @@ function doPost(e) {
       if (!o) return out({ error: 'ההזמנה לא נמצאה' });
       const col = body.field === 'paid' ? 11 : body.field === 'collected' ? 12 : 0;
       if (!col) return out({ error: 'שדה לא מוכר' });
-      SpreadsheetApp.getActive().getSheetByName(SH_ORDERS).getRange(o.row, col).setValue(body.value ? 'כן' : '');
+      SpreadsheetApp.getActive().getSheetByName(SH_ORDERS).getRange(o.row, col).setValue(body.value === true);
       return out({ ok: true });
     }
     return out({ error: 'פעולה לא מוכרת' });
@@ -157,13 +159,17 @@ function newOrder(o, s) {
   if (!yes(s['הזמנות פתוחות'])) throw new Error('ההזמנות סגורות כרגע');
   if (!o || !o.name || !o.phone || !o.bakeDate || !Array.isArray(o.items) || !o.items.length) throw new Error('חסרים פרטים בהזמנה');
 
-  // בדיקת מועד סגירה
+  // בדיקת מועד סגירה, תמיד לפי שעון ישראל
   const ps = publicSettings(s);
   const [y, m, d] = String(o.bakeDate).split('-').map(Number);
-  const day = new Date(y, m - 1, d);
-  const cutoff = new Date(y, m - 1, d - ps.cutoffDaysBefore, ps.cutoffHour);
-  if (!ps.bakeDays.includes(day.getDay())) throw new Error('התאריך הזה אינו יום אפייה');
-  if (new Date() >= cutoff) throw new Error('ההזמנות לתאריך הזה כבר נסגרו');
+  if (!y || !m || !d) throw new Error('תאריך לא תקין');
+  const day = new Date(Date.UTC(y, m - 1, d));
+  const cut = new Date(Date.UTC(y, m - 1, d - ps.cutoffDaysBefore));
+  const cutoffStr = Utilities.formatDate(cut, 'UTC', 'yyyy-MM-dd') + ' ' + pad2(ps.cutoffHour) + ':00';
+  const nowStr = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm');
+  if (!ps.bakeDays.includes(day.getUTCDay())) throw new Error('התאריך הזה אינו יום אפייה');
+  if (nowStr >= cutoffStr) throw new Error('ההזמנות לתאריך הזה כבר נסגרו');
+  o.bakeDate = Utilities.formatDate(day, 'UTC', 'yyyy-MM-dd');
 
   // המחירים נלקחים מהגיליון, לא מהדפדפן
   const cat = Object.fromEntries(products().map(p => [p.id, p]));
@@ -175,7 +181,7 @@ function newOrder(o, s) {
     if (!(qty > 0 && qty < 100)) throw new Error('כמות לא תקינה');
     if (p.max && (sold[p.id] || 0) + qty > p.max) {
       const left = Math.max(0, p.max - (sold[p.id] || 0));
-      throw new Error(left ? `מ${p.name} נשארו רק ${left} לתאריך הזה` : `${p.name} אזל לתאריך הזה`);
+      throw new Error(left ? `${p.name}: נשארו רק ${left} לתאריך הזה` : `${p.name} אזל לתאריך הזה`);
     }
     return { id: p.id, name: p.name, price: p.price, qty };
   });
@@ -186,8 +192,8 @@ function newOrder(o, s) {
   const id = String(Math.max(100, ...ids) + 1);   // 101, 102, ...
   const clean = v => String(v || '').slice(0, 500).replace(/^[=+\-@]/, "'$&");   // בלי נוסחאות מהאינטרנט
   sh.appendRow([
-    id, new Date(), o.bakeDate, clean(o.name), "'" + String(o.phone).slice(0, 30), clean(o.fulfil), clean(o.address), clean(o.notes),
-    items.map(l => `${l.name} × ${l.qty}`).join(', '), total, '', '', JSON.stringify({ items })
+    id, new Date(), "'" + o.bakeDate, clean(o.name), "'" + String(o.phone).slice(0, 30), clean(o.fulfil), clean(o.address), clean(o.notes),
+    items.map(l => `${l.name} × ${l.qty}`).join(', '), total, false, false, JSON.stringify({ items })
   ]);
 
   // מייל התראה

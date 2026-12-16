@@ -147,7 +147,7 @@
       showDone(id, order);
     } catch (err) {
       fail(err.message || 'משהו השתבש בשליחה. נסו שוב, או כתבו לנו.');
-      if (live()) loadCatalog().catch(() => {});
+      if (live()) loadCatalog().then(() => { renderProducts(); renderCart(); }).catch(() => {});
     } finally {
       btn.disabled = false; btn.textContent = 'שליחת ההזמנה';
     }
