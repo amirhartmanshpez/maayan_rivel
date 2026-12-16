@@ -14,6 +14,10 @@
   function texts() {
     $('pickupTxt').textContent = settings.pickup;
     $('deliveryTxt').textContent = settings.delivery;
+    // בלי טקסט משלוח בהגדרות = רק איסוף
+    const noDel = !String(settings.delivery || '').trim();
+    $('fDelivery').closest('.opt').hidden = noDel;
+    if (noDel) { $('fPickup').checked = true; $('addrWrap').hidden = true; }
     $('howPickup').textContent = settings.pickup + '.';
     $('howPay').textContent = settings.payment + '.';
     $('payTxt').textContent = settings.payment + '. נאשר את ההזמנה בהודעה.';

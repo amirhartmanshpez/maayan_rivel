@@ -15,14 +15,15 @@ window.SITE = {
 
   // ימי אפייה: 0=ראשון ... 5=שישי, 6=שבת
   bakeDays: [5],
-  // ההזמנות נסגרות X ימים לפני יום האפייה בשעה Y (כאן: רביעי ב־20:00)
-  cutoffDaysBefore: 2,
-  cutoffHour: 20,
+  // ההזמנות נסגרות X ימים לפני יום האפייה בשעה Y (כאן: חמישי ב־16:00)
+  cutoffDaysBefore: 1,
+  cutoffHour: 16,
   // כמה תאריכי אפייה קדימה אפשר לבחור
   datesAhead: 3,
 
-  pickup: 'איסוף מהבית שלנו בעין זיוון, ביום האפייה בין 10:00 ל־14:00',
-  delivery: 'משלוח עד הבית בתוך עין זיוון, בלי תוספת תשלום',
+  pickup: 'איסוף מהבית שלנו בעין זיוון',
+  // ריק = אין משלוחים, רק איסוף
+  delivery: '',
   payment: 'משלמים בביט, בפייבוקס או במזומן באיסוף',
   area: 'עין זיוון, רמת הגולן',
 
@@ -32,17 +33,17 @@ window.SITE = {
 
   // מחירים שמסומנים tmp: true הם זמניים ועדיין לא אושרו
   products: [
-    { id: 'challah',   name: 'חלה קלועה',        price: 25, unit: 'חלה',    image: 'images/challah.jpg',   tmp: true,
+    { id: 'challah',  name: 'חלה קלועה',         price: 25, unit: 'חלה',   image: 'images/challah.jpg',   tmp: true,
       desc: 'חלה רכה וזהובה, קלועה ביד ונאפית בבוקר יום האפייה.' },
-    { id: 'sourdough', name: 'לחם מחמצת',        price: 22, unit: 'כיכר',   image: 'images/sourdough.jpg',
-      desc: 'לחם מחמצת קלאסי, עם קרום פריך ומרקם אוורירי.' },
-    { id: 'spelt',     name: 'כוסמין מלא',       price: 25, unit: 'כיכר',   image: 'images/spelt.jpg',
-      desc: 'לחם מחמצת מכוסמין מלא עם זרעי חמנייה, עשיר בסיבים, בטעם אגוזי ומזין.' },
-    { id: 'olives',    name: 'לחם זיתים',        price: 25, unit: 'כיכר',   image: 'images/olives.jpg',
-      desc: 'לחם מחמצת עם זיתים עסיסיים, בארומה ים־תיכונית.' },
-    { id: 'sesame',    name: 'בגט שומשום',       price: 12, unit: 'בגט',    image: 'images/sesame.jpg',    tmp: true,
-      desc: 'בגט מצופה שומשום, פריך מבחוץ ורך מבפנים.' },
-    { id: 'matbucha',  name: 'מטבוחה ביתית',     price: 30, unit: 'צנצנת',  image: 'images/matbucha.jpg',  tmp: true,
-      desc: 'פלפלים אדומים, עגבניות והרבה שום, מבושלים לאט על אש קטנה.' }
+    { id: 'matbucha', name: 'מטבוחה ביתית',      price: 38, unit: 'צנצנת', image: 'images/matbucha.jpg',
+      desc: 'פלפלים אדומים, עגבניות והרבה שום, מבושלים לאט על אש קטנה. צנצנת של 300 מ״ל.' },
+    { id: 'half',     name: 'מחמצת 50% מלא',     price: 22, unit: 'כיכר',  image: 'images/sourdough.jpg',
+      desc: 'לחם מחמצת מחצי קמח מלא וחצי קמח לבן.' },
+    { id: 'spelt',    name: 'מחמצת כוסמין מלא',  price: 25, unit: 'כיכר',  image: 'images/spelt.jpg',
+      desc: 'לחם מחמצת מכוסמין מלא, עשיר בסיבים, בטעם אגוזי ומזין.' },
+    { id: 'onion',    name: 'מחמצת בצל',         price: 25, unit: 'כיכר',  image: 'images/onion.jpg',
+      desc: 'לחם מחמצת מקמח לבן עם בצל.' },
+    { id: 'olives',   name: 'מחמצת זיתים ושום',  price: 25, unit: 'כיכר',  image: 'images/olives.jpg',
+      desc: 'לחם מחמצת מקמח לבן עם זיתים ושום.' }
   ]
 };
