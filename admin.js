@@ -10,15 +10,15 @@
   function samples() {
     const d = (upcomingDates()[0] || { date: ymd(new Date()) }).date;
     const P = Object.fromEntries(S.products.map(p => [p.id, p]));
-    const it = (id, qty) => ({ id, name: P[id].name, price: P[id].price, qty });
+    const it = (id, qty) => P[id] ? { id, name: P[id].name, price: P[id].price, qty } : null;
     const mk = (id, name, phone, fulfil, address, notes, items, paid, collected) =>
-      ({ id, bakeDate: d, name, phone, fulfil, address, notes, items, total: items.reduce((s, l) => s + l.price * l.qty, 0), paid, collected, sample: true });
+      ({ id, bakeDate: d, name, phone, fulfil, address, notes, items: items = items.filter(Boolean), total: items.reduce((s, l) => s + l.price * l.qty, 0), paid, collected, sample: true });
     return [
       mk('S1', 'נועה לוי', '050-555-0101', 'איסוף', '', 'חלה אחת בלי שומשום', [it('challah', 2), it('matbucha', 1)], true, false),
-      mk('S2', 'יואב כהן', '052-555-0144', 'משלוח', 'הגפן 4', '', [it('sourdough', 1), it('spelt', 1)], false, false),
-      mk('S3', 'מיכל אברהם', '054-555-0170', 'איסוף', '', '', [it('challah', 1), it('olives', 1), it('sesame', 3)], false, false),
+      mk('S2', 'יואב כהן', '052-555-0144', 'איסוף', '', '', [it('half', 1), it('spelt', 1)], false, false),
+      mk('S3', 'מיכל אברהם', '054-555-0170', 'איסוף', '', '', [it('challah', 1), it('olives', 1), it('onion', 2)], false, false),
       mk('S4', 'דני ושירה', '053-555-0122', 'איסוף', '', 'נגיע בסביבות 12', [it('challah', 3), it('matbucha', 2)], true, true),
-      mk('S5', 'רותם בן דוד', '058-555-0188', 'משלוח', 'האלון 11', '', [it('spelt', 2), it('sourdough', 1)], true, false)
+      mk('S5', 'רותם בן דוד', '058-555-0188', 'איסוף', '', '', [it('spelt', 2), it('half', 1)], true, false)
     ];
   }
 
@@ -56,7 +56,7 @@
       ['הזמנות', dayOrders.length, ''],
       ['סה״כ הכנסות', money(sum), ''],
       ['עוד לא שולם', money(unpaid), unpaid ? 'warn' : ''],
-      ['ממתינות לאיסוף/משלוח', toCollect, '']
+      ['ממתינות לאיסוף', toCollect, '']
     ].map(([l, v, c]) => `<div class="fig ${c}"><b>${esc(v)}</b>${esc(l)}</div>`).join('');
 
     // רשימת אפייה

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>מדריך לאתר</title>
+<meta name="claude:search" content="מדריך קצר ומאויר בעברית לבעלי מאפייה ביתית: איך לקוחות מזמינים באתר, איך עובדים עם עמוד הניהול ועם גיליון גוגל, ומה עושים בכל שבוע. כולל צילומי מסך, ציר זמן שבועי ושאלות נפוצות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Assistant:wght@400;600;700&family=Secular+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.g{max-width:860px;margin-inline:auto}
+.g h2{margin-top:0}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.flow div{background:#ffffff14;border:1px solid #ffffff2e;border-radius:var(--r);padding:16px;font-weight:600;font-size:18px}
+.flow b{display:block;font-family:var(--hand);font-size:30px;color:#e9c98f;font-weight:700;line-height:1}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.shots figure{margin:0}
+.shots img{border-radius:14px;box-shadow:0 12px 30px -18px #5a3b1a88;border:1px solid var(--line);width:100%}
+.shots figcaption{font-weight:700;margin-top:8px}
+.shots figcaption span{display:block;font-weight:400;color:var(--soft)}
+.two-s{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tip{background:var(--paper);border-inline-start:6px solid var(--leaf);border-radius:12px;padding:14px 18px;margin:18px 0}
+.tip.warn{border-color:var(--tomato)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tabs span{background:#e9e1cf;color:#2b2418;border-radius:8px 8px 0 0;padding:6px 16px;font-weight:700}
+table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:12px;overflow:hidden}
+th,td{padding:12px 14px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#e9e1cf;color:#2b2418}
+.week{display:grid;gap:10px;margin-top:16px}
+.day{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:14px;align-items:center;background:var(--paper);border-radius:12px;padding:14px 18px}
+.day b{font-family:var(--head);font-weight:400;font-size:20px;color:var(--crust)}
+.day.hot{outline:3px solid var(--tomato)}
+.faq details{background:var(--paper);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer;font-size:18px;min-height:28px}
+.faq details p{margin:10px 0 0}
+.todo li{margin-bottom:6px}
+@media (max-width:700px){.flow,.shots,.two-s{grid-template-columns:minmax(0,1fr)}.shots img{max-width:340px}.day{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="../index.html">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V9M16 13c-3-1-5-4-5-7 3 1 5 4 5 7zm0 0c3-1 5-4 5-7-3 1-5 4-5 7zm0 6c-3-1-5-4-5-7 3 1 5 4 5 7zm0 0c3-1 5-4 5-7-3 1-5 4-5 7zm0 6c-3-1-5-4-5-7 3 1 5 4 5 7zm0 0c3-1 5-4 5-7-3 1-5 4-5 7z"/></svg>
+    <span>המדריך לאתר</span>
+  </a>
+  <nav><a href="../admin.html" class="btn sm">לעמוד הניהול</a></nav>
+</header>
+
+<section class="band hero-g" style="background:var(--olive);color:var(--olive-ink)">
+  <div class="g">
+    <p class="hand" style="color:#e9c98f">מעיין, זה בשבילך</p>
+    <h1>איך האתר עובד</h1>
+    <p class="lead" style="font-size:19px">שלושה חלקים, וזה הכול:</p>
+    <div class="flow">
+      <div><b>האתר</b>הלקוחות בוחרים מוצרים ושולחים הזמנה.</div>
+      <div><b>הגיליון</b>כל הזמנה נכנסת לבד לגיליון בגוגל.</div>
+      <div><b>הניהול</b>אתם רואים מה לאפות ומי כבר שילם.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="g">
+    <h2>1. מה הלקוח עושה</h2>
+    <p>אין צורך לעשות כלום. הלקוח מזמין לבד.</p>
+    <div class="shots">
+      <figure><img src="card.jpg" alt="כרטיס מוצר עם כפתורי פלוס ומינוס" width="704" height="914" loading="lazy"><figcaption>בוחר מוצרים<span>לוחץ + כדי להוסיף.</span></figcaption></figure>
+      <figure><img src="form.jpg" alt="טופס הזמנה" width="704" height="1574" loading="lazy"><figcaption>ממלא שם וטלפון<span>ובוחר תאריך אפייה.</span></figcaption></figure>
+      <figure><img src="done.jpg" alt="אישור הזמנה" width="704" height="1054" loading="lazy"><figcaption>מקבל אישור<span>עם מספר הזמנה.</span></figcaption></figure>
+    </div>
+    <div class="tip">ההזמנות <b>נסגרות לבד</b> ביום חמישי ב־16:00. אחרי זה הלקוח יכול להזמין רק לשבוע הבא.</div>
+    <p class="small">בצילומים: הזמנה לדוגמה.</p>
+  </div>
+</section>
+
+<section class="band" style="background:var(--paper)">
+  <div class="g">
+    <h2>2. עמוד הניהול</h2>
+    <p>כאן רואים את כל ההזמנות. נכנסים מהקישור <b>"כניסה לניהול"</b> בתחתית האתר, או <a href="../admin.html">מכאן</a>.</p>
+    <div class="tip">את <b>הסיסמה</b> מקבלים מאמיר. לא משתפים אותה עם לקוחות.</div>
+    <div class="shots two-s">
+      <figure><img src="admin-figs.jpg" alt="מספרים עיקריים" width="704" height="470" loading="lazy"><figcaption>המספרים של השבוע<span>כמה הזמנות, כמה כסף, וכמה עוד לא שולם.</span></figcaption></figure>
+      <figure><img src="admin-bake.jpg" alt="רשימת אפייה" width="704" height="796" loading="lazy"><figcaption>מה אופים<span>כמה מכל מוצר. זו רשימת האפייה.</span></figcaption></figure>
+      <figure><img src="admin-order.jpg" alt="כרטיס הזמנה" width="704" height="570" loading="lazy"><figcaption>כרטיס של לקוח<span>מה הזמין, הטלפון שלו, והערות.</span></figcaption></figure>
+      <div>
+        <h3>הכפתורים בכרטיס</h3>
+        <p><b>לסמן ששולם</b>: כשהלקוח שילם בביט או במזומן.</p>
+        <p><b>לסמן שנאסף</b>: כשהלקוח לקח. הכרטיס נהיה חיוור ויורד למטה.</p>
+        <p><b>וואטסאפ</b>: פותח הודעה ללקוח, "ההזמנה שלך מוכנה".</p>
+        <p>למעלה בעמוד אפשר <b>לבחור תאריך</b> ו<b>לחפש לקוח</b> לפי שם.</p>
+      </div>
+    </div>
+    <p class="small">בצילומים: הזמנות לדוגמה.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="g">
+    <h2>3. הגיליון בגוגל</h2>
+    <p>הגיליון נקרא <b>"הזמנות בית ריבל"</b>. יש בו שלושה גיליונות:</p>
+    <div class="tabs"><span>הזמנות</span><span>מוצרים</span><span>הגדרות</span></div>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>מה רוצים לעשות</th><th>איפה</th><th>מה כותבים</th></tr></thead>
+      <tbody>
+        <tr><td>לשנות מחיר</td><td>מוצרים</td><td>מספר חדש בעמודה <b>מחיר</b></td></tr>
+        <tr><td>מוצר שלא אופים השבוע</td><td>מוצרים</td><td><b>לא</b> בעמודה <b>פעיל</b></td></tr>
+        <tr><td>להגביל כמות</td><td>מוצרים</td><td>מספר בעמודה <b>מקסימום לאפייה</b>. כשמגיעים אליו, כתוב באתר "אזל".</td></tr>
+        <tr><td>שבוע בלי אפייה</td><td>הגדרות</td><td><b>לא</b> בשורה <b>הזמנות פתוחות</b></td></tr>
+        <tr><td>הודעה ללקוחות</td><td>הגדרות</td><td>טקסט בשורה <b>הודעה באתר</b>. היא תופיע בראש האתר.</td></tr>
+        <tr><td>לשנות יום או שעת סגירה</td><td>הגדרות</td><td>בשורות <b>ימים לפני סגירה</b> ו<b>שעת סגירה</b></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="tip warn"><b>לא לשנות:</b> את העמודה <b>מזהה</b> במוצרים, ואת שורת הכותרות. אחרת האתר לא ימצא את המוצרים.</div>
+    <p>שינוי בגיליון מופיע באתר תוך כמה שניות. לא צריך לעשות שום דבר נוסף.</p>
+  </div>
+</section>
+
+<section class="band" style="background:var(--paper)">
+  <div class="g">
+    <h2>4. השבוע שלכם</h2>
+    <div class="week">
+      <div class="day"><b>ראשון עד חמישי</b><span>הזמנות נכנסות לבד. אפשר להציץ בעמוד הניהול.</span></div>
+      <div class="day hot"><b>חמישי 16:00</b><span>ההזמנות נסגרות לבד.</span></div>
+      <div class="day"><b>חמישי בערב</b><span>פותחים את עמוד הניהול ורואים ב"מה אופים" כמה מכל מוצר.</span></div>
+      <div class="day"><b>שישי</b><span>אופים. כשלקוח אוסף, לוחצים "לסמן שנאסף" ו"לסמן ששולם".</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band faq">
+  <div class="g">
+    <h2>5. מה עושים אם…</h2>
+    <details><summary>לקוח רוצה לבטל</summary><p>בגיליון <b>הזמנות</b> מוחקים את השורה שלו (קליק ימני על מספר השורה ← מחיקת שורה).</p></details>
+    <details><summary>לקוח רוצה לשנות הזמנה</summary><p>מוחקים את השורה שלו בגיליון, והלקוח שולח הזמנה חדשה. עדיף לא לערוך את עמודת "פריטים" ביד, כי רשימת האפייה לא תתעדכן.</p></details>
+    <details><summary>רוצים לקבל מייל על כל הזמנה</summary><p>בגיליון: <b>כלים ← הגדרות התראות ← עריכת התראות</b>, ובוחרים לקבל מייל כשיש שינוי.</p></details>
+    <details><summary>לקוח אומר שההזמנה לא עברה</summary><p>בודקים בעמוד הניהול לפי השם שלו. אם אין, ייתכן שההזמנות כבר נסגרו. אפשר לרשום אותו ידנית בהערות שלכם.</p></details>
+    <details><summary>משהו לא עובד</summary><p>מדברים עם אמיר.</p></details>
+  </div>
+</section>
+
+<section class="band" style="background:var(--olive);color:var(--olive-ink)">
+  <div class="g todo">
+    <h2>עוד בעבודה</h2>
+    <ul>
+      <li>המחיר של החלה זמני (25 ₪).</li>
+      <li>ימי האיסוף של לחמי המחמצת.</li>
+      <li>מספר וואטסאפ להזמנות.</li>
+      <li>תמונה של מעיין ואסף, ושם לעסק.</li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>
